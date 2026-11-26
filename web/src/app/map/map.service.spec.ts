@@ -69,7 +69,11 @@ function mapDouble() {
     layers = new Map<string, { id: string }>();
   const handlers = new Map<string, Set<(event: TestMapEvent) => void>>();
   const canvas = document.createElement('canvas'),
-    container = document.createElement('div');
+    container = document.createElement('div'),
+    shell = document.createElement('div');
+  // MapLibre's own attribution markup: added compact, it still starts open.
+  shell.innerHTML =
+    '<details class="maplibregl-ctrl-attrib maplibregl-compact maplibregl-compact-show"></details>';
   const handler = () => ({ enable: vi.fn(), disable: vi.fn() });
   const map = {
     sources,
@@ -97,6 +101,7 @@ function mapDouble() {
     addControl: vi.fn(),
     getCanvas: () => canvas,
     getCanvasContainer: () => container,
+    getContainer: () => shell,
     addSource: vi.fn((id: string, options: SourceSpecification) => {
       sources.set(id, source(options));
     }),
@@ -204,6 +209,10 @@ describe('MapService and map overlays', () => {
     expect(map.fitBounds).not.toHaveBeenCalled();
     service.create(document.createElement('div'));
     expect(map.addControl).toHaveBeenCalledTimes(2);
+    // The attribution stays as the ⓘ instead of covering a corner of the map.
+    expect(map.getContainer().firstElementChild!.className).toBe(
+      'maplibregl-ctrl-attrib maplibregl-compact',
+    );
     map.emit('styledata');
     expect(map.fitBounds).toHaveBeenCalledTimes(1);
     expect(map.fitBounds.mock.calls[0][1]).toMatchObject({

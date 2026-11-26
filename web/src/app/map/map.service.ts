@@ -676,9 +676,14 @@ export class MapService {
 
     map.addControl(
       new AttributionControl({ compact: true, customAttribution: 'IgnisLab · TFG UOC' }),
-
       'bottom-left',
     );
+    // A compact attribution still opens itself when it is added, and open it covers a corner of
+    // the map at middle widths. Collapsed it is the ⓘ, and a click opens it.
+    map
+      .getContainer()
+      .querySelector('.maplibregl-ctrl-attrib')
+      ?.classList.remove('maplibregl-compact-show');
   }
 
   private listenForSelection(map: MapLibreMap): void {
