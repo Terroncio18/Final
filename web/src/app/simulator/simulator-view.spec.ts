@@ -389,6 +389,11 @@ describe('simulator screen', () => {
     await fixture.whenStable();
     fixture.nativeElement.querySelectorAll('app-layer-menu input')[3].click();
     expect(c['slopes']()).toBe(false);
+    // Escape backs out of the layer menu as well as of the tool being placed.
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    await fixture.whenStable();
+    expect(c['layersOpen']()).toBe(false);
+    expect(fixture.nativeElement.querySelector('app-layer-menu')).toBeNull();
     c['slopes'].set(true);
     c['recentre']();
     c['zoom'](-1);

@@ -160,7 +160,7 @@ function sameItems<T>(a: readonly T[], b: readonly T[]): boolean {
   templateUrl: './simulator-view.html',
   styleUrls: ['./simulator-view.css', './countermeasures.css'],
 
-  host: { '(document:keydown.escape)': 'cancelTool()' },
+  host: { '(document:keydown.escape)': 'escape()' },
 })
 export class SimulatorView implements OnDestroy {
   public readonly region = input.required<string>();
@@ -877,6 +877,12 @@ export class SimulatorView implements OnDestroy {
 
   protected finishMeasure(): void {
     this.editPlan(() => this.plan.finish());
+  }
+
+  // Escape backs out of everything the map has open, the layer menu included.
+  protected escape(): void {
+    this.layersOpen.set(false);
+    this.cancelTool();
   }
 
   protected cancelTool(): void {
