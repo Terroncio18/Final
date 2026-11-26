@@ -15,7 +15,9 @@
     } @else if (failed()) {
       <small class="state warn">sense resposta</small>
     } @else {
-      <small class="state">{{ count() }} {{ count() === 1 ? 'detecció' : 'deteccions' }}</small>
+      <small class="state" [class.warn]="!!mark()">
+        {{ count() }} {{ count() === 1 ? 'detecció' : 'deteccions' }}{{ mark() }}
+      </small>
     }
   </button>
 

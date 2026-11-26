@@ -40,6 +40,15 @@ export class RangePicker {
   protected readonly label = computed(() => labelOf(this.range()));
   protected readonly current = computed(() => presetOf(this.range()));
 
+  // Both warnings live inside the panel, so the trigger carries them too: otherwise old or
+  // incomplete detections look like a plain count from outside.
+  protected readonly mark = computed(() => {
+    if (this.stale() && this.partial()) return ' · velles i incompletes';
+    if (this.stale()) return ' · velles';
+    if (this.partial()) return ' · incompletes';
+    return '';
+  });
+
   protected readonly problem = computed(() => {
     const from = this.from();
     const to = this.to();

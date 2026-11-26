@@ -366,6 +366,27 @@ describe('form, navigation and overview components', () => {
     expect(hotspots.retry).toHaveBeenCalledTimes(2);
   });
 
+  it('says from the closed trigger that the detections are old or incomplete', async () => {
+    const fixture = TestBed.createComponent(RangePicker);
+    await fixture.whenStable();
+    const state = () => fixture.nativeElement.querySelector('.trigger .state') as HTMLElement;
+    expect(state().textContent?.trim()).toBe('3 deteccions');
+    expect(state().classList.contains('warn')).toBe(false);
+
+    hotspots.stale.set(true);
+    await fixture.whenStable();
+    expect(state().textContent).toContain('3 deteccions · velles');
+    expect(state().classList.contains('warn')).toBe(true);
+
+    hotspots.partial.set(true);
+    await fixture.whenStable();
+    expect(state().textContent).toContain('velles i incompletes');
+
+    hotspots.stale.set(false);
+    await fixture.whenStable();
+    expect(state().textContent).toContain('3 deteccions · incompletes');
+  });
+
   it('says the FIRMS key is missing and offers no retry that could not fix it', async () => {
     const fixture = TestBed.createComponent(RangePicker);
     await fixture.whenStable();
