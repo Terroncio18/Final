@@ -35,8 +35,11 @@ const DRAFT_SOURCE = 'countermeasure-draft';
 const LAYERS = {
   band: 'countermeasure-band',
   disc: 'countermeasure-disc',
+  discCasing: 'countermeasure-disc-casing',
   discEdge: 'countermeasure-disc-edge',
+  axisCasing: 'countermeasure-axis-casing',
   axis: 'countermeasure-axis',
+  discMark: 'countermeasure-disc-mark',
   selected: 'countermeasure-selected',
   draftBand: 'countermeasure-draft-band',
   draftDisc: 'countermeasure-draft-disc',
@@ -49,6 +52,8 @@ const EMPTY: FeatureCollection = { type: 'FeatureCollection', features: [] };
 // Metres per pixel at zoom 0 on the equator, using MapLibre 512 px tiles.
 const M_PER_PX_Z0 = 78_271.517;
 const HIT_SLOP = 4;
+// Bright ground leaves a thin coloured line hard to find: the dark ink behind it gives the edge.
+const CASING = '#10161c';
 
 // MapLibre line widths are pixels: w0 × 2^zoom converts a ground width at the feature latitude.
 // Zoom expressions require exponential interpolation.
@@ -103,10 +108,11 @@ function shape(
 }
 
 // Each strip has a band at its true ground width and a thin axis that remains visible at domain
-// scale.
+// scale; both the axis and a disc edge sit on a dark casing, and a disc keeps a mark at its centre.
 function measureLayers(): LayerSpecification[] {
   const lines: FilterSpecification = ['==', ['geometry-type'], 'LineString'];
   const polygons: FilterSpecification = ['==', ['geometry-type'], 'Polygon'];
+  const points: FilterSpecification = ['==', ['geometry-type'], 'Point'];
   const round = { 'line-cap': 'round', 'line-join': 'round' } as const;
   return [
     {
@@ -129,11 +135,26 @@ function measureLayers(): LayerSpecification[] {
       paint: { 'fill-color': ['get', 'colour'], 'fill-opacity': 0.4 },
     },
     {
+      id: LAYERS.discCasing,
+      type: 'line',
+      source: SOURCE,
+      filter: polygons,
+      paint: { 'line-color': CASING, 'line-width': 4 },
+    },
+    {
       id: LAYERS.discEdge,
       type: 'line',
       source: SOURCE,
       filter: polygons,
-      paint: { 'line-color': ['get', 'colour'], 'line-width': 1.5 },
+      paint: { 'line-color': ['get', 'colour'], 'line-width': 2 },
+    },
+    {
+      id: LAYERS.axisCasing,
+      type: 'line',
+      source: SOURCE,
+      filter: lines,
+      layout: round,
+      paint: { 'line-color': CASING, 'line-width': 4 },
     },
     {
       id: LAYERS.axis,
@@ -142,6 +163,18 @@ function measureLayers(): LayerSpecification[] {
       filter: lines,
       layout: round,
       paint: { 'line-color': ['get', 'colour'], 'line-width': 2 },
+    },
+    {
+      id: LAYERS.discMark,
+      type: 'circle',
+      source: SOURCE,
+      filter: points,
+      paint: {
+        'circle-radius': 3.5,
+        'circle-color': ['get', 'colour'],
+        'circle-stroke-color': CASING,
+        'circle-stroke-width': 1.5,
+      },
     },
     {
       id: LAYERS.selected,
@@ -218,15 +251,24 @@ export class CountermeasureDisplay {
   }
 
   public setMeasures(measures: readonly DrawnMeasure[], selected: string | null): void {
-    const features = measures
-      .map((measure) =>
-        shape(measure.points, measure.widthM, measure.disc, {
-          id: measure.id,
-          colour: measure.colour,
-          selected: measure.id === selected,
-        }),
-      )
-      .filter((feature): feature is Feature => feature !== null);
+    const features = measures.flatMap((measure) => {
+      const properties = {
+        id: measure.id,
+        colour: measure.colour,
+        selected: measure.id === selected,
+      };
+      const drawn = shape(measure.points, measure.widthM, measure.disc, properties);
+      if (!drawn) return [];
+      if (!measure.disc) return [drawn];
+      // A helicopter's disc is a few pixels wide at domain scale: a mark at its centre keeps the
+      // drop visible, and clickable, at any zoom.
+      const centre: Feature = {
+        type: 'Feature',
+        properties,
+        geometry: { type: 'Point', coordinates: [...measure.points[0]] },
+      };
+      return [drawn, centre];
+    });
     this.write(SOURCE, { type: 'FeatureCollection', features });
   }
 
@@ -291,7 +333,7 @@ export class CountermeasureDisplay {
         [x - HIT_SLOP, y - HIT_SLOP],
         [x + HIT_SLOP, y + HIT_SLOP],
       ],
-      { layers: [LAYERS.axis, LAYERS.band, LAYERS.disc] },
+      { layers: [LAYERS.axis, LAYERS.band, LAYERS.disc, LAYERS.discMark] },
     );
     const id = hits[0]?.properties?.['id'];
     this.onSelect(typeof id === 'string' ? id : null);

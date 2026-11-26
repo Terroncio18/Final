@@ -595,9 +595,12 @@ describe('MapService and map overlays', () => {
       'line',
     );
     const data = map.getSource('countermeasures')!.setData.mock.lastCall![0] as FeatureCollection;
-    expect(data.features).toHaveLength(2);
+    expect(data.features).toHaveLength(3);
     expect(data.features[0].properties!['selected']).toBe(true);
     expect(data.features[1].geometry.type).toBe('Polygon');
+    // A disc also carries a point at its centre, so it can be seen and clicked at domain scale.
+    expect(data.features[2].geometry).toEqual({ type: 'Point', coordinates: [0, 0] });
+    expect(data.features[2].properties!['id']).toBe('disc');
     map.queryRenderedFeatures.mockReturnValue([{ properties: { id: 'line' } }]);
     map.emit('click', event());
     expect(selected).toHaveBeenLastCalledWith('line');
