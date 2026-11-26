@@ -356,7 +356,7 @@ describe('form, navigation and overview components', () => {
     fixture.componentInstance['toggle']();
     hotspots.failed.set(true);
     await fixture.whenStable();
-    const retry = () => fixture.nativeElement.querySelector('.panel .apply') as HTMLButtonElement;
+    const retry = () => fixture.nativeElement.querySelector('.panel .retry') as HTMLButtonElement;
     retry().click();
     expect(hotspots.retry).toHaveBeenCalledTimes(1);
 

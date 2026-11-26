@@ -32,7 +32,7 @@
         </p>
       } @else if (failed()) {
         <p class="note warn">No s'han pogut llegir les deteccions.</p>
-        <button type="button" class="apply" (click)="retry()">Tornar-ho a provar</button>
+        <button type="button" class="retry" (click)="retry()">Tornar-ho a provar</button>
       } @else {
         @if (stale()) {
           <p class="note warn">
@@ -46,7 +46,7 @@
           <p class="note warn">Alguna font no ha respost: hi pot haver focs que no es vegin.</p>
         }
         @if (stale() || partial()) {
-          <button type="button" class="apply" (click)="retry()">Tornar-ho a provar</button>
+          <button type="button" class="retry" (click)="retry()">Tornar-ho a provar</button>
         }
       }
 

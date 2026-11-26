@@ -145,6 +145,25 @@
   background: #ff8c55;
 }
 
+/* A retry is the quiet action beside a warning, not the panel's main button: the same look as the
+   one the form steps use. */
+.retry {
+  margin-top: 10px;
+  padding: 5px 10px;
+  font: inherit;
+  font-size: 11.5px;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--muted);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.retry:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 .apply:disabled {
   background: #2a3542;
   color: var(--muted);
@@ -153,6 +172,7 @@
 
 .trigger:focus-visible,
 .preset:focus-visible,
+.retry:focus-visible,
 .apply:focus-visible,
 .dates input:focus-visible {
   outline: 2px solid var(--accent);
