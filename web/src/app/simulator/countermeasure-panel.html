@@ -113,11 +113,11 @@
             </button>
           </div>
           @if (row.liquid) {
-            <p class="terrain-note">Total: {{ row.totalLitres }} L</p>
+            <p class="terrain-note">Total: {{ litres(row.totalLitres) }} L</p>
             @if (row.aircraft; as aircraft) {
               <p class="terrain-note">
                 <a [href]="aircraft.source" target="_blank" rel="noopener noreferrer"
-                  >{{ aircraft.name }} · capacitat {{ aircraft.capacityL }} L</a
+                  >{{ aircraft.name }} · capacitat {{ litres(aircraft.capacityL) }} L</a
                 >
               </p>
             }

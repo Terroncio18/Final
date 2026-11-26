@@ -4,7 +4,7 @@ import { COUNTERMEASURE_CATALOG, type CountermeasureKind } from '../simulation/c
 import type { SpreadResult } from '../simulation/fire-spread';
 import type { Point } from '../simulation/point';
 import { cellOf } from '../simulation/terrain';
-import type { CountermeasurePlan } from './countermeasure-plan';
+import { litresText, type CountermeasurePlan } from './countermeasure-plan';
 import { Icon, iconOr } from './icon';
 
 const COUNTERMEASURE_GROUPS = [
@@ -49,6 +49,7 @@ export class CountermeasurePanel {
   private readonly maps = inject(MapService);
 
   protected readonly countermeasures = COUNTERMEASURE_GROUPS;
+  protected readonly litres = litresText;
 
   protected readonly treatedCell = computed(() => {
     const centre = this.centre();

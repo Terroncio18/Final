@@ -144,6 +144,13 @@ export function lengthM(points: readonly Point[]): number {
   return total;
 }
 
+const LITRES = new Intl.NumberFormat('ca-ES', { maximumFractionDigits: 0 });
+
+/** Litres with the thousands separator the rest of the screen already uses. */
+export function litresText(value: number): string {
+  return LITRES.format(value);
+}
+
 function liquidTotals(measure: Countermeasure): {
   litresPerPass: number;
   passes: number;

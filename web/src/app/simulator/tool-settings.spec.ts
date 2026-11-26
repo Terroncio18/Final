@@ -50,7 +50,7 @@ describe('ToolSettingsModal', () => {
     }
     await open(configFor('helicopter'));
     expect(m['configView']()!.aircraft?.capacityL).toBe(1350);
-    expect(element().querySelector('.tool-modal a')?.textContent).toContain('capacitat 1350 L');
+    expect(element().querySelector('.tool-modal a')?.textContent).toContain('capacitat 1.350 L');
     fixture.destroy();
     await open(configFor('defense-line'));
     // The hand line cites the NWCG sustained tables since the 12.25 (b) decision, not Ortega.

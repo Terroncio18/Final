@@ -15,7 +15,7 @@
     <h3><span class="measure-dot"></span>{{ config.label }}</h3>
     @if (config.aircraft; as aircraft) {
       <a [href]="aircraft.source" target="_blank" rel="noopener noreferrer"
-        >{{ aircraft.name }} · capacitat {{ aircraft.capacityL }} L</a
+        >{{ aircraft.name }} · capacitat {{ litres(aircraft.capacityL) }} L</a
       >
     }
     <div class="measure-fields">

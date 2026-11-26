@@ -12,6 +12,7 @@ import {
 import {
   catalogEntry,
   defaultSettings,
+  litresText,
   WIDTH_LIMITS,
   type ToolSettings,
 } from './countermeasure-plan';
@@ -59,6 +60,7 @@ export class ToolSettingsModal {
   public readonly apply = output();
 
   protected readonly widthLimits = WIDTH_LIMITS;
+  protected readonly litres = litresText;
 
   protected readonly configView = computed(() => {
     const config = this.config();
