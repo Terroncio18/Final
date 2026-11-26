@@ -4,9 +4,13 @@
 sota està marcat. És la porta de la fase 8.
 
 - [ ] El guió de la fase 2 passa sencer.
-- [x] La suite automàtica és verda. **469 proves** el 24/11/2026; **473** el 25/11.
+- [x] La suite automàtica és verda. **469 proves** el 24/11/2026; **477** el
+      25/11; **481** el 26/11.
 - [x] El linter és verd, a les dues meitats.
-- [ ] Sonar no diu res nou. No s'ha tornat a llançar des de la §11.62.
+- [ ] Sonar no diu res nou. No s'ha tornat a llançar des de la §11.62. Els
+      tres `lcov` són a punt del 26/11 —98,92 % del model, 99,39 % de la
+      interfície i 97,05 % de l'API—, i la passada és una ordre amb el token
+      des de l'arrel: `$env:SONAR_TOKEN = "<el token>"; npx -y sonarqube-scanner`.
 - [ ] **El full de la revisió final**:
       [`revisio-final-e-full-per-a-la-fase-7.md`](revisio-final-e-full-per-a-la-fase-7.md).
       Catorze coses que existeixen a les proves i **que ningú no ha vist a la
@@ -74,23 +78,34 @@ què ha passat.
 Arreglats el mateix dia, tots quatre amb la seva prova (§11.87). Falta veure
 el 4 al telèfon de debò.
 
-### Per jutjar (no són defectes)
+### Els judicis, contestats el 26/11/2026
 
-- **La primera cosa del full**: amb dades velles o una font caiguda, el botó
-  de dalt només diu «28 deteccions». Des de fora no es veu res.
-- La línia de defensa (eix de 2 px, torrat) i el disc d'un helicòpter (90 m)
-  gairebé no es veuen a l'escala del domini. Comprovat a MapLibre: hi són.
-- L'atribució tapa mig mapa del simulador entre 900 i 1.280 px.
-- «Tornar-ho a provar» té dos estils: taronja i ple a la portada, gris i amb
-  una vora quasi invisible al formulari (`.retry`).
-- Una URL de la portada amb un rang invertit, futur o de més de 31 dies cau a
-  «Avui» sense dir res, i la URL dolenta es queda a la barra.
-- `/simulacio/ES99` diu «no és cap codi de regió» en lloc de caure a la
-  portada com diu el guió: és millor que el guió.
-- Menors: «Eivissa y Formentera» (nom oficial de NUTS), «Total: 1350 L» al
-  costat de «1.350 L», l'Escape no tanca el menú de capes, i el botó del
-  selector, els enllaços de les regions i tres lliscadors no tenen nom
-  accessible.
+Pere va triar les quatre recomanacions; el que es va decidir i per què és a la
+§11.88. Set coses canvien la pantalla i tres es queden com són.
+
+- [x] **El botó de dalt diu que les dades són velles o incompletes**, amb la
+      marca «· velles» / «· incompletes» al costat de la xifra. Era la primera
+      cosa del full de la revisió final.
+- [x] **L'atribució comença plegada**: `compact: true` l'afegia oberta i
+      tapava mig mapa entre 900 i 1.280 px.
+- [x] **La línia de defensa i el disc es veuen**: filet fosc sota l'eix i sota
+      la vora, punt al centre del disc, i el disc petit ja es pot clicar.
+- [x] **Una adreça amb un rang impossible perd les dates** de la barra i el
+      panell ho diu amb una línia.
+- [x] **Els litres porten el punt dels milers** al total i a la capacitat de
+      l'aeronau.
+- [x] **L'Escape tanca el menú de capes.**
+- [x] **«Tornar-ho a provar» té un sol estil** a les dues meitats.
+- [x] **Els noms accessibles**: no era un defecte. El botó del selector, els
+      enllaços de les regions i els tres lliscadors tenen nom, i els nou
+      controls que només són icona porten `aria-label`. Prova nova que guarda
+      els lliscadors.
+- [x] **«Eivissa y Formentera»** es queda: és el nom oficial de NUTS.
+- [x] **`/simulacio/ES99`** es queda dient que no és cap codi de regió: és
+      millor que el guió, i el que es corregeix és el guió.
+
+Comprovat el 26/11/2026: 481 proves —342 de la web, 139 de l'API— i les vuit
+portes en verd.
 
 ### El que queda per a Pere
 

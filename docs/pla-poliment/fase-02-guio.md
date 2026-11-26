@@ -67,7 +67,9 @@ A punt: `/simulacio`.
 4. **L'enllaç compartit.** Copia la URL d'un pas qualsevol, obre-la en una
    finestra nova i comprova que arriba al mateix lloc.
 5. **Una URL feta a mà amb un codi que no existeix** (`/simulacio/ES99`): ha de
-   caure a la portada, no en una pantalla trencada.
+   dir que «ES99» no és cap codi de regió, i convidar a triar-ne una. El guió
+   demanava caure a la portada; dir-ho al pas és millor, i és el que fa
+   (§11.88).
 6. **El botó enrere** del navegador, pas a pas cap enrere fins a la portada.
 
 Tanca: les línies de defectes del bloc 2.
