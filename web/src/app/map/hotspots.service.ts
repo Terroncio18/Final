@@ -1,6 +1,6 @@
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router, type Params } from '@angular/router';
 import { filter } from 'rxjs';
 import type { FeatureCollection, Point } from 'geojson';
 import { HOTSPOTS_URL } from './map.config';
@@ -9,10 +9,12 @@ import { StudyArea } from './study-area';
 import {
   addDays,
   defaultRange,
+  hasDates,
   paramsFor,
   rangeFrom,
   sameRange,
   spanOf,
+  usableRange,
   type Range,
 } from './hotspot-range';
 import { Latest } from '../simulation/latest';
@@ -42,13 +44,15 @@ export class HotspotsService {
   private readonly insideStudyArea = signal<FeatureCollection<Point> | null>(null);
   private readonly latest = new Latest();
 
-  public readonly range = computed<Range>(
-    () => {
-      this.navigated();
-      return rangeFrom(this.router.parseUrl(this.router.url).queryParams);
-    },
-    { equal: sameRange },
-  );
+  private readonly params = computed(() => {
+    this.navigated();
+    return this.router.parseUrl(this.router.url).queryParams;
+  });
+
+  public readonly range = computed<Range>(() => rangeFrom(this.params()), { equal: sameRange });
+
+  /** The address carried dates that could not be used, and they were dropped from the bar. */
+  public readonly droppedDates = signal(false);
 
   public readonly countInScope = computed(
     () =>
@@ -58,11 +62,13 @@ export class HotspotsService {
   );
 
   public constructor() {
+    effect(() => this.dropUnusableDates(this.params()));
     effect(() => this.load(this.range()));
     effect(() => this.maps.setHotspotDensity(this.countInScope()));
   }
 
   public choose(range: Range): void {
+    this.droppedDates.set(false);
     void this.router.navigate([], {
       queryParams: paramsFor(range),
       queryParamsHandling: 'merge',
@@ -77,6 +83,18 @@ export class HotspotsService {
   // the URL and an equal range leaves the effect without anything to react to.
   public retry(): void {
     this.load(this.range());
+  }
+
+  // An address with an impossible range falls back to today: leaving its dates in the bar would
+  // promise something the screen is not showing. Replacing the entry keeps the back button whole.
+  private dropUnusableDates(params: Params): void {
+    if (!hasDates(params) || usableRange(params)) return;
+    this.droppedDates.set(true);
+    void this.router.navigate([], {
+      queryParams: { des: null, fins: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
   private stampPositionInRange(collection: FeatureCollection, range: Range): void {

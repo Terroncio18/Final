@@ -488,6 +488,28 @@ describe('geographic and observation services', () => {
     });
   });
 
+  it('drops the dates an address cannot use and says so until another range is chosen', async () => {
+    const router = TestBed.inject(Router);
+    vi.spyOn(router, 'parseUrl').mockReturnValue(
+      new UrlTree(undefined, { des: '2024-08-03', fins: '2024-08-01' }),
+    );
+    const navigate = vi.spyOn(router, 'navigate').mockResolvedValue(true);
+    vi.spyOn(TestBed.inject(StudyArea), 'inside').mockImplementation(async (f) => f);
+    fetcher.mockResolvedValue(response(collection([])));
+    const service = TestBed.inject(HotspotsService);
+    TestBed.tick();
+    await settle();
+    expect(service.range()).toEqual(ranges.defaultRange());
+    expect(service.droppedDates()).toBe(true);
+    expect(navigate).toHaveBeenCalledWith([], {
+      queryParams: { des: null, fins: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
+    service.reset();
+    expect(service.droppedDates()).toBe(false);
+  });
+
   it('draws one-day hotspots by power and keeps them after a failed request', async () => {
     vi.spyOn(TestBed.inject(StudyArea), 'inside').mockImplementation(async (f) => f);
     fetcher
@@ -680,6 +702,14 @@ describe('UTC hotspot date ranges', () => {
     ])
       expect(ranges.rangeFrom(params)).toEqual(ranges.defaultRange());
     expect(ranges.rangeFrom({ des: '2024-01-01', fins: '2024-01-31' })).toEqual({
+      from: '2024-01-01',
+      to: '2024-01-31',
+    });
+    expect(ranges.hasDates({})).toBe(false);
+    expect(ranges.hasDates({ des: '2024-01-01' })).toBe(true);
+    expect(ranges.hasDates({ fins: 'bad' })).toBe(true);
+    expect(ranges.usableRange({ des: '2024-02-01', fins: '2024-01-01' })).toBeNull();
+    expect(ranges.usableRange({ des: '2024-01-01', fins: '2024-01-31' })).toEqual({
       from: '2024-01-01',
       to: '2024-01-31',
     });

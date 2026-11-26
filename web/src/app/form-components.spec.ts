@@ -116,6 +116,7 @@ describe('form, navigation and overview components', () => {
     missingKey: ReturnType<typeof signal<boolean>>;
     partial: ReturnType<typeof signal<boolean>>;
     stale: ReturnType<typeof signal<boolean>>;
+    droppedDates: ReturnType<typeof signal<boolean>>;
     fetchedAt: ReturnType<typeof signal<string | null>>;
     countInScope: ReturnType<typeof signal<number>>;
     earliest: ReturnType<typeof signal<string | null>>;
@@ -159,6 +160,7 @@ describe('form, navigation and overview components', () => {
       missingKey: signal(false),
       partial: signal(false),
       stale: signal(false),
+      droppedDates: signal(false),
       fetchedAt: signal<string | null>(null),
       countInScope: signal(3),
       retry: vi.fn(),
@@ -385,6 +387,17 @@ describe('form, navigation and overview components', () => {
     hotspots.stale.set(false);
     await fixture.whenStable();
     expect(state().textContent).toContain('3 deteccions · incompletes');
+  });
+
+  it('says in the panel that the dates of the address could not be used', async () => {
+    const fixture = TestBed.createComponent(RangePicker);
+    await fixture.whenStable();
+    fixture.componentInstance['toggle']();
+    hotspots.droppedDates.set(true);
+    await fixture.whenStable();
+    expect((fixture.nativeElement.querySelector('.panel') as HTMLElement).textContent).toContain(
+      "Les dates de l'adreça no es podien fer servir",
+    );
   });
 
   it('says the FIRMS key is missing and offers no retry that could not fix it', async () => {

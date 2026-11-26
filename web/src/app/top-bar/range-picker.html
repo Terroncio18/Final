@@ -23,6 +23,9 @@
 
   @if (open()) {
     <div class="panel" role="dialog" aria-label="Dates de les deteccions">
+      @if (droppedDates()) {
+        <p class="note warn">Les dates de l'adreça no es podien fer servir.</p>
+      }
       @if (missingKey()) {
         <p class="note warn">
           L'API no té la clau de FIRMS: sense ella no es poden demanar deteccions.

@@ -67,12 +67,22 @@ export function labelOf(range: Range): string {
   return DATES.formatRange(from, to);
 }
 
-export function rangeFrom(params: Params): Range {
+/** The address carries dates, whether or not they can be used. */
+export function hasDates(params: Params): boolean {
+  return params['des'] !== undefined || params['fins'] !== undefined;
+}
+
+/** The range the address asks for, or `null` when it is not one that can be read. */
+export function usableRange(params: Params): Range | null {
   const from = params['des'] as string | undefined;
   const to = params['fins'] as string | undefined;
-  if (!isDay(from) || !isDay(to) || from > to) return defaultRange();
-  if (to > today() || spanOf({ from, to }) > MAX_RANGE_DAYS) return defaultRange();
+  if (!isDay(from) || !isDay(to) || from > to) return null;
+  if (to > today() || spanOf({ from, to }) > MAX_RANGE_DAYS) return null;
   return { from, to };
+}
+
+export function rangeFrom(params: Params): Range {
+  return usableRange(params) ?? defaultRange();
 }
 
 export function paramsFor(range: Range): Params {

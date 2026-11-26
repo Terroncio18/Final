@@ -29,6 +29,7 @@ export class RangePicker {
   protected readonly partial = this.hotspots.partial;
   protected readonly stale = this.hotspots.stale;
   protected readonly count = this.hotspots.countInScope;
+  protected readonly droppedDates = this.hotspots.droppedDates;
   protected readonly earliest = this.hotspots.earliest;
   protected readonly open = signal(false);
 
