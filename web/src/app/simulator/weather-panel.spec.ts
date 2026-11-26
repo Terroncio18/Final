@@ -87,6 +87,17 @@ describe('WeatherPanel', () => {
     expect(trackFill(50, 0, 100)).toBe('50%');
   });
 
+  // The browser pass read the three sliders as unnamed: each one does have its label, and this
+  // keeps it that way.
+  it('gives every slider a label of its own', () => {
+    const sliders = [...element().querySelectorAll<HTMLInputElement>('input[type="range"]')];
+    expect(sliders).toHaveLength(3);
+    for (const slider of sliders) {
+      const label = element().querySelector(`label[for="${slider.id}"]`);
+      expect(label?.textContent?.trim()).toBeTruthy();
+    }
+  });
+
   it('switches the source of the weather and locks the sliders to a station', async () => {
     const [live, manual] = element().querySelectorAll<HTMLButtonElement>('.mode-switch button');
     live.click();
