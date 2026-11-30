@@ -14,8 +14,8 @@
       connectat per l'adreça pública del repositori i no es torna a publicar
       sol (§11.94).
 - [ ] Comprovar-ho publicat. Fet: `/api/health` directe i a través de Vercel,
-      amb les dues claus, i les deteccions al mapa. Falta una simulació
-      sencera i que Vercel esperi prou quan Render es desperta.
+      amb les dues claus, les deteccions al mapa i, Pere, una simulació
+      sencera. Falta que Vercel esperi prou quan Render es desperta.
 
 A Vercel hi va bé el `web/`, que és estàtic. **L'API no hi encaixa tal com
 és**: és un Fastify que viu, i a Vercel seria una funció que neix i mor a cada
