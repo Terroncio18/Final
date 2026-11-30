@@ -45,8 +45,8 @@ La xarxa de seguretat ja hi és: 97,9 % de cobertura i 0 avisos de Sonar
 | 6   | [Optimitzacions](fase-06-optimitzacions.md)                 | 1, 2        | **Feta** 20/11: dades −17,9%; recuperació `ENOSPC`; paquet inicial dins del límit                            | Codex  |
 | 7   | [Prova global final](fase-07-prova-global.md)               | 3, 4, 5, 6  | **Feta** 30/11: guió sencer, seient 4 inclòs; l'1.5 queda com a limitació coneguda                           | Pere   |
 | 8   | [Manuals i README](fase-08-manuals.md)                      | 7           | **Feta** 30/11: els tres README, l'arrel com a manual d'instal·lació i `MANUAL.md`                           | Claude |
-| 9   | [Publicar](fase-09-publicar.md)                             | 8 + decisió | **A mitges** 30/11: publicat i simulat; falta comprovar el despertar de Render                               | Pere   |
-| 10  | [Sonar i tancament](fase-10-sonar-i-tancament.md)           | 9           | Per començar                                                                                                 | —      |
+| 9   | [Publicar](fase-09-publicar.md)                             | 8 + decisió | **Feta** 30/11: web a Vercel i API a Render; simulació i despertar comprovats                                | Pere   |
+| 10  | [Sonar i tancament](fase-10-sonar-i-tancament.md)           | 9           | **Feta** 30/11: Sonar amb la 1.0.0, porta superada i 97,2 % de cobertura; etiqueta `v1.0.0`                  | Claude |
 
 **Correccions de la revisió de qualitat, abans de la prova global:**
 [repartiment Codex/Claude](revisio-qualitat-repartiment.md). Codex té
