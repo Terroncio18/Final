@@ -136,8 +136,7 @@ seu nom.
    Que carregui o que digui que no pot, no a mitges.
 4. **La finestra estreta.** Estreny-la fins que les tres columnes del
    simulador no hi càpiguen.
-5. **El mòbil.** Al telèfon de debò, no només a les eines del navegador: la
-   portada, triar un municipi i obrir el simulador.
+5. ~~**El mòbil.**~~ Ja no: és per a portàtil i ordinador (§11.89).
 
 Tanca: les línies de defectes del bloc 4.
 

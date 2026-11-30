@@ -160,6 +160,8 @@ i els mitjans aeris, i la qualitat del codi. Context: `0-portada.md` i
 - **11.86** Les setze pendents no eren setze decisions
 - **11.87** La prova global troba quatre defectes, i cauen
 - **11.88** Els judicis de la fase 7 es resolen, i set canvien la pantalla
+- **11.89** IgnisLab és per a portàtil i ordinador
+- **11.90** El seient 4, i tres coses que callaven
 
 El **12 es va tancar el 24/11/2026** (§11.86): de les setze que semblaven
 obertes, tretze es van resoldre i tres no ho eren del tot. A

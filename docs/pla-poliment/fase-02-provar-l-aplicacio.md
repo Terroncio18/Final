@@ -23,7 +23,7 @@ El guió ha de cobrir, com a mínim:
    desar i carregar un escenari.
 4. **Els casos lletjos**: sense clau de FIRMS, sense dades de combustible
    preparades, sense xarxa, FIRMS caigut, una detecció al mar, un domini a la
-   frontera, un escenari antic, la finestra estreta i el mòbil.
+   frontera, un escenari antic i la finestra estreta.
 
 **Del 19/11/2026, per mirar especialment** (§11.63, canvis de codi que no
 s'han provat al navegador): el panell de xifres —la nota de la vora del
