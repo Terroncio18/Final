@@ -215,7 +215,9 @@ el web necessita la seva adreça.
 
 ### L'API a Render
 
-Un _Web Service_ nou, connectat al repositori:
+Un _Web Service_ nou, connectat al repositori. Si Render no té permís sobre
+el repositori a GitHub i el repositori és públic, es pot connectar amb la
+seva adreça, a _Public Git Repository_. Tria el pla _Free_.
 
 | Camp           | Valor                          |
 | -------------- | ------------------------------ |
@@ -245,7 +247,9 @@ peticions: la primera petició després triga un minut a respondre.
    `web` i **Node.js 22.x**. La compilació i la carpeta de sortida ja les diu
    `vercel.json`.
 
-Cada canvi que es pugi a GitHub torna a publicar les dues meitats.
+Cada canvi que es pugi a GitHub torna a publicar el web. L'API, només si
+Render té permís sobre el repositori; si s'ha connectat per l'adreça
+pública, es torna a publicar a mà amb _Manual Deploy_.
 
 ## 10. Si alguna cosa falla
 
