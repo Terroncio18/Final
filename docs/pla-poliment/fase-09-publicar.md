@@ -9,10 +9,13 @@
       i la §9 del README diu, camp per camp, com es publica cada meitat.
 - [x] Les claus fora del que es publica: van al panell de Render. El CORS no
       cal, perquè el navegador només parla amb Vercel.
-- [ ] Publicar. Els comptes de Vercel i Render i les claus al panell són de
-      Pere.
-- [ ] Comprovar-ho publicat: `/api/health`, una simulació sencera, i que
-      Vercel esperi prou quan Render es desperta (§11.94).
+- [x] Publicar, el 30/11/2026: el web a https://ignislab-seven.vercel.app i
+      l'API a https://ignislab-api.onrender.com, en el pla gratuït. Render va
+      connectat per l'adreça pública del repositori i no es torna a publicar
+      sol (§11.94).
+- [ ] Comprovar-ho publicat. Fet: `/api/health` directe i a través de Vercel,
+      amb les dues claus, i les deteccions al mapa. Falta una simulació
+      sencera i que Vercel esperi prou quan Render es desperta.
 
 A Vercel hi va bé el `web/`, que és estàtic. **L'API no hi encaixa tal com
 és**: és un Fastify que viu, i a Vercel seria una funció que neix i mor a cada
