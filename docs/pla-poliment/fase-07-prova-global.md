@@ -3,7 +3,8 @@
 **Qui**: Pere. **Depèn de**: 3, 4, 5 i 6. **Acaba quan**: tot el que hi ha a
 sota està marcat. És la porta de la fase 8.
 
-- [ ] El guió de la fase 2 passa sencer.
+- [x] El guió de la fase 2 passa sencer. Seients 1 a 3 el 25/11/2026; el 4,
+      el 30/11 (§11.90).
 - [x] La suite automàtica és verda. **469 proves** el 24/11/2026; **477** el
       25/11; **481** el 26/11.
 - [x] El linter és verd, a les dues meitats.
@@ -13,9 +14,11 @@ sota està marcat. És la porta de la fase 8.
       funció ja volia l'índex i la llista; ara la crida els hi dona a la vista.
       A la segona passada, **porta en verd**: 0 errors, 0 vulnerabilitats,
       0 avisos, 0 duplicació i 97,2 % de cobertura.
-- [ ] **El full de la revisió final**:
+- [x] **El full de la revisió final**:
       [`revisio-final-e-full-per-a-la-fase-7.md`](revisio-final-e-full-per-a-la-fase-7.md).
-      Catorze coses que existeixen a les proves i **que ningú no ha vist a la
+      Tancat el 30/11/2026: tot vist menys l'1.5, el dia màxim a la mitjanit
+      UTC, que només surt amb el panell obert travessant les 00:00 UTC; Pere
+      el deixa com a limitació coneguda (§11.78). Eren catorze coses que existeixen a les proves i **que ningú no havia vist a la
       pantalla**: quatre estats del selector de dates, els botons de
       reintentar dels quatre passos, els estats de WebGL que les partícules es
       deixen, la geometria del 3D i dos casos del panell de combustible.
