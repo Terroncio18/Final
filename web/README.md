@@ -20,7 +20,7 @@ Totes es llancen des d'aquesta carpeta.
 | `npm run build`           | Compila a `dist/`                                                        |
 | `npm run lint`            | ESLint                                                                   |
 | `npm run format:check`    | Prettier, sense tocar res                                                |
-| `npm run test:coverage`   | Cobertura de les dues bateries, amb l'lcov a punt per a Sonar            |
+| `npm run test:coverage`   | Cobertura de les dues bateries                                           |
 
 No hi ha `ng e2e`: les proves d'interfície es fan al navegador, a mà.
 
@@ -89,12 +89,8 @@ Sense ella la prova petarà amb un `ReferenceError` que no diu això.
   deriva és `computed`, i l'`effect` que registra alguna cosa al navegador la
   desfà amb `onCleanup`.
   Les entrades dels components són `input.required` quan són obligatòries.
-- **Les dotze regles d'estil** són a [`docs/estil.md`](../docs/estil.md):
-  l'anglès al codi i als comentaris, el català a la pantalla, `async`/`await`
-  en lloc de cadenes de `.then()`, cap `void` pelat, i com s'abandona una
-  petició que ja no interessa.
-- **El motiu de qualsevol decisió** és a la bitàcola:
-  [`docs/bitacola/README.md`](../docs/bitacola/README.md). Val més mirar-hi
-  abans de proposar un canvi; gairebé tot ja s'hi ha discutit.
-- La pantalla no explica: les explicacions van a la bitàcola i al manual
-  d'usuari.
+- **L'estil**: l'anglès al codi i als comentaris, el català a la pantalla,
+  `async`/`await` en lloc de cadenes de `.then()`, cap `void` pelat, i com
+  s'abandona una petició que ja no interessa. ESLint en vigila la part que
+  una eina pot mirar.
+- La pantalla no explica: les explicacions van al manual d'usuari.

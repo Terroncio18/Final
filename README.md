@@ -217,8 +217,7 @@ cd api; npm run build
 El web deixa fitxers estàtics a `web/dist/` que es poden servir des de
 qualsevol lloc. **L'API no és estàtica**: és un servidor que ha de viure, amb
 els seus caus en memòria, de manera que necessita una màquina o un servei que
-l'executi. On va cada meitat és una decisió oberta; és a
-`docs/pla-poliment/fase-09-publicar.md`.
+l'executi. On va cada meitat encara no està decidit.
 
 ## 10. Si alguna cosa falla
 
@@ -246,12 +245,10 @@ no anar.
 
 ## On és la resta de la documentació
 
-- **`docs/README.md`** i **`docs/bitacola/README.md`**: les decisions del
-  projecte i per què es van prendre. És on es busca el motiu de qualsevol
-  cosa.
-- **`docs/estil.md`**: les dotze regles d'estil del codi.
-- **`docs/pla-poliment/README.md`**: l'estat del treball i què queda.
-- **`CLAUDE.md`**: les ordres de cada meitat i com s'hi treballa.
+- **[`web/README.md`](web/README.md)**: l'aplicació. Les ordres, què hi ha
+  a `src/app/`, les dues bateries de proves i com s'hi escriu.
+- **[`api/README.md`](api/README.md)**: el servidor. Les rutes, d'on surt
+  cada dada, el `.env` i les dades de combustible preparades.
 
 El manual d'usuari —què fa cada eina i quines hipòtesis té el model— és
-pendent; és la fase 8 del pla de poliment.
+pendent.

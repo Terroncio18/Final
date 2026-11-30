@@ -18,7 +18,7 @@ Totes es llancen des d'aquesta carpeta.
 | `npm start`              | Engega `dist/server.js`: **cal compilar abans**                             |
 | `npm run dev`            | Compila en mode vigilància i reengega el servidor a cada canvi              |
 | `npm test`               | Les proves de `tests/`, sense xarxa ni claus                                |
-| `npm run test:coverage`  | La cobertura, amb l'lcov a punt per a Sonar                                 |
+| `npm run test:coverage`  | La cobertura de les proves                                                  |
 | `npm run lint`           | ESLint                                                                      |
 | `npm run format:check`   | Prettier, sense tocar res                                                   |
 | `npm run fuels:prepare`  | Importa un conjunt: un fitxer (`--input=`) o una regió MITECO (`--region=`) |
@@ -80,8 +80,8 @@ ordres `fuels:`. Dins hi ha:
 - `cache/`: els dominis ja calculats, en `.json.gz`. Es pot esborrar sense
   por: es torna a omplir.
 
-Sense `datasets/`, tot surt estimat i la resposta ho avisa. Les fonts i com
-es preparen són a [`docs/combustibles/`](../docs/combustibles/README.md).
+Sense `datasets/`, tot surt estimat i la resposta ho avisa. Les fonts
+oficials, amb l'adreça de cada una, són a `scripts/official-fuel-sources.mjs`.
 
 ## Què hi ha a `src/`
 
@@ -106,7 +106,7 @@ servidor.
 ## Les proves
 
 - **`tests/`**, amb `npm test`. Llegeixen `src/` i no `dist/`: així la
-  cobertura diu quina línia nostra no es prova, i Sonar la pot situar. Les
+  cobertura diu quina línia nostra no es prova. Les
   rutes es proven amb `app.inject()` i la xarxa és simulada, de manera que
   no cal cap clau.
 - **`integration/`**, amb `npm run fuels:verify`. Van a la xarxa de debò i
