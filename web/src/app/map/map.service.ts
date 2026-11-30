@@ -152,6 +152,9 @@ export class MapService {
 
   public readonly ready = signal(false);
 
+  // Offline, the imagery fails tile by tile and the map stays black without saying why.
+  public readonly tilesFailing = signal(false);
+
   public readonly bearing = signal(0);
 
   public readonly selected = signal<Hotspot | null>(null);
@@ -177,6 +180,11 @@ export class MapService {
 
     map.on('error', (event) => {
       console.error('[map]', event.error?.message ?? event.error);
+      if ('tile' in event && event.tile) this.tilesFailing.set(true);
+    });
+    // One tile arriving again is enough to take the warning down.
+    map.on('sourcedata', (event) => {
+      if (event.tile) this.tilesFailing.set(false);
     });
     this.listenForSelection(map);
     this.listenForRightClicks(map);
@@ -652,6 +660,7 @@ export class MapService {
     this.picked.set(null);
     this.pointer.set(null);
     this.ready.set(false);
+    this.tilesFailing.set(false);
     this.selected.set(null);
   }
 

@@ -23,7 +23,10 @@ import { SpottingDisplay, spotPoint } from './spotting-display';
 import { GRID } from '../simulation/domain';
 import type { GroundAgent, Pass } from '../simulation/agents';
 
-type TestMapEvent = Partial<ReturnType<typeof event>> & { error?: Error | string };
+type TestMapEvent = Partial<ReturnType<typeof event>> & {
+  error?: Error | string;
+  tile?: object;
+};
 
 const doubles = vi.hoisted(() => ({
   makeMap: (_options: MapOptions): object => ({}),
@@ -233,7 +236,16 @@ describe('MapService and map overlays', () => {
     map.emit('error', { error: 'unknown' });
     map.emit('error', {});
     expect(error).toHaveBeenCalledWith('[map]', 'worker');
+    expect(service.tilesFailing()).toBe(false);
+    map.emit('error', { error: new Error('offline'), tile: {} });
+    expect(service.tilesFailing()).toBe(true);
+    map.emit('sourcedata', {});
+    expect(service.tilesFailing()).toBe(true);
+    map.emit('sourcedata', { tile: {} });
+    expect(service.tilesFailing()).toBe(false);
+    map.emit('error', { error: new Error('offline'), tile: {} });
     service.destroy();
+    expect(service.tilesFailing()).toBe(false);
     expect(service.map).toBeNull();
     expect(service.ready()).toBe(false);
     expect(map.remove).toHaveBeenCalledTimes(1);

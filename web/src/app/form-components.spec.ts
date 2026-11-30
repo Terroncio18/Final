@@ -57,6 +57,7 @@ describe('form, navigation and overview components', () => {
     return {
       scope: signal('peninsula'),
       ready: signal(true),
+      tilesFailing: signal(false),
       picked: signal<Point | null>(null),
       selected: signal<Hotspot | null>(null),
       hotspotColourBy: signal('power'),
@@ -125,6 +126,7 @@ describe('form, navigation and overview components', () => {
   };
   const search = {
     ready: signal(true),
+    tilesFailing: signal(false),
     failed: signal(false),
     load: vi.fn(),
     matches: vi.fn<(query: string) => readonly Match[]>(),

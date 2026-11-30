@@ -21,6 +21,7 @@ export class MapShell implements OnDestroy {
   private readonly container = viewChild.required<ElementRef<HTMLDivElement>>('container');
 
   protected readonly ready = this.maps.ready;
+  protected readonly tilesFailing = this.maps.tilesFailing;
 
   public constructor() {
     afterNextRender(() => this.maps.create(this.container().nativeElement));

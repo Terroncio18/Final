@@ -9,5 +9,11 @@
     <small>Imatgeria d'Esri · relleu de Mapzen</small>
   </div>
 
+  @if (tilesFailing()) {
+    <p class="map-tiles-failing" role="status">
+      No s'han pogut carregar les imatges del mapa. Comprova la connexió.
+    </p>
+  }
+
   <router-outlet />
 </div>

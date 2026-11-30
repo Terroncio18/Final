@@ -16,6 +16,22 @@
   inset: 0;
 }
 
+.map-tiles-failing {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: #e8a87c;
+  background: #32241c;
+  border: 1px solid #6a4731;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
 .map-loading {
   position: absolute;
   inset: 0;
