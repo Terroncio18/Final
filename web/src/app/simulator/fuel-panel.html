@@ -2,18 +2,8 @@
   <summary>
     <h3>
       COMBUSTIBLE
-      @if (fuels.grid(); as grid) {
-        <span class="tiny-tag" [class.warn]="grid.estimatedCells > 0 || grid.unknownCells > 0">
-          {{
-            grid.unknownCells
-              ? 'INCOMPLET'
-              : grid.officialCells
-                ? grid.estimatedCells
-                  ? 'MIXT'
-                  : 'CARTOGRAFIAT'
-                : 'ESTIMAT'
-          }}
-        </span>
+      @if (coverage(); as tag) {
+        <span class="tiny-tag" [class.warn]="tag !== 'CARTOGRAFIAT'">{{ tag }}</span>
       }
     </h3>
   </summary>

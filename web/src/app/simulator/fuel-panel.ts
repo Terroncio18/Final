@@ -1,9 +1,28 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { GRID } from '../simulation/domain';
+import type { FuelGrid } from '../simulation/fuel-data';
 import { FuelService } from '../simulation/fuel.service';
 import type { Point } from '../simulation/point';
 import { FUEL_MODELS } from '../simulation/rothermel';
 import { TerrainService } from '../simulation/terrain.service';
+
+export type FuelCoverage = 'INCOMPLET' | 'MIXT' | 'CARTOGRAFIAT' | 'ESTIMAT';
+
+type Cells = Pick<FuelGrid, 'officialCells' | 'estimatedCells' | 'unknownCells'>;
+
+// The panel tag and the heading badge read the same grid, so they cannot disagree.
+export function fuelCoverage(grid: Cells): FuelCoverage {
+  if (grid.unknownCells) return 'INCOMPLET';
+  if (!grid.officialCells) return 'ESTIMAT';
+  return grid.estimatedCells ? 'MIXT' : 'CARTOGRAFIAT';
+}
+
+export const COVERAGE_PHRASE: Record<FuelCoverage, string> = {
+  INCOMPLET: 'combustible incomplet',
+  MIXT: 'combustible cartografiat i estimat',
+  CARTOGRAFIAT: 'combustible cartografiat',
+  ESTIMAT: 'combustible estimat',
+};
 
 @Component({
   selector: 'app-fuel-panel',
@@ -15,6 +34,11 @@ export class FuelPanel {
 
   protected readonly fuels = inject(FuelService);
   private readonly terrain = inject(TerrainService);
+
+  protected readonly coverage = computed(() => {
+    const grid = this.fuels.grid();
+    return grid ? fuelCoverage(grid) : null;
+  });
 
   protected readonly fuelModels = computed(() =>
     (this.fuels.grid()?.counts ?? []).map(({ id, cells }) => ({

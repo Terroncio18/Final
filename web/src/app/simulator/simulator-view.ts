@@ -79,7 +79,7 @@ import { FireAnimation } from './fire-animation';
 import { FireRun } from './fire-run';
 import { CountermeasurePanel, type PastWarning } from './countermeasure-panel';
 import { DomainPanel } from './domain-panel';
-import { FuelPanel } from './fuel-panel';
+import { COVERAGE_PHRASE, FuelPanel, fuelCoverage } from './fuel-panel';
 import { Icon } from './icon';
 import { IgnitionPanel } from './ignition-panel';
 import { LayerMenu } from './layer-menu';
@@ -385,6 +385,11 @@ export class SimulatorView implements OnDestroy {
   });
 
   protected readonly elapsed = computed(() => this.clock(this.minutes()));
+
+  protected readonly fuelBadge = computed(() => {
+    const grid = this.fuels.grid();
+    return grid ? `Simulacre · ${COVERAGE_PHRASE[fuelCoverage(grid)]}` : 'Simulacre';
+  });
 
   private readonly fuelState = computed(() => {
     const now = this.weather.now();

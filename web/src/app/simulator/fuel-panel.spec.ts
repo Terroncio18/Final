@@ -7,7 +7,7 @@ import { FuelService } from '../simulation/fuel.service';
 import type { Point } from '../simulation/point';
 import type { Terrain } from '../simulation/terrain';
 import { TerrainService } from '../simulation/terrain.service';
-import { FuelPanel } from './fuel-panel';
+import { COVERAGE_PHRASE, FuelPanel, fuelCoverage } from './fuel-panel';
 import { fuelGrid } from '../../testing/fuel-grid';
 
 const centre: Point = [2.7, 39.7];
@@ -109,5 +109,18 @@ describe('FuelPanel', () => {
     fuels.grid.set(gridWith({ unknownCells: 5, retry: true }));
     await fixture.whenStable();
     expect(element().querySelector('button')?.textContent).toContain('Torna a carregar');
+  });
+});
+
+describe('fuelCoverage', () => {
+  it('names what the grid holds, and the heading phrase follows it', () => {
+    const cells = (officialCells: number, estimatedCells: number, unknownCells = 0) =>
+      fuelCoverage({ officialCells, estimatedCells, unknownCells });
+    expect(cells(10, 0)).toBe('CARTOGRAFIAT');
+    expect(cells(10, 5)).toBe('MIXT');
+    expect(cells(0, 15)).toBe('ESTIMAT');
+    expect(cells(10, 5, 1)).toBe('INCOMPLET');
+    expect(COVERAGE_PHRASE[cells(0, 15)]).toBe('combustible estimat');
+    expect(COVERAGE_PHRASE[cells(10, 5)]).toBe('combustible cartografiat i estimat');
   });
 });
