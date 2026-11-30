@@ -61,8 +61,9 @@
   d'operacions, els models de _spotting_ d'Albini— o dir explícitament que no
   n'hi ha. Queden també sense mesurar el rendiment amb plans màxims (100
   mesures, 512 vèrtexs) i una revisió en més d'un navegador.
-- **12.18. El manual d'usuari.** Ve de la §11.34. Ha de recollir el que la
-  pantalla ja no explica: què fa cada secció i cada eina, les hipòtesis del
+- ~~**12.18. El manual d'usuari.**~~ Resolta el 30/11/2026 a la §11.93: és
+  `MANUAL.md`, un manual d'ús, i les hipòtesis del model no hi van. El que es
+  plantejava: Ve de la §11.34. Ha de recollir el que la pantalla ja no explica: què fa cada secció i cada eina, les hipòtesis del
   model —combustible estimat, foc de superfície, retenció i assecat de les
   descàrregues, brases experimentals— i que el simulador no serveix per
   prendre decisions d'emergència.

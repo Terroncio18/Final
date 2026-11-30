@@ -4,11 +4,11 @@
 els esborranys es poden començar abans. **Acaba quan**: els tres documents són
 al repositori i la 12.18 està tancada.
 
-- [ ] **Manual d'usuari** (12.18): què fa cada secció i cada eina; les
-      hipòtesis del model —combustible estimat, foc de superfície, retenció i
-      assecat de les descàrregues, brases experimentals—; i que **el
-      simulador no serveix per a prendre decisions d'emergència**. És el que
-      la pantalla no diu (§11.34).
+- [x] **Manual d'usuari** (12.18): `MANUAL.md` a l'arrel, amb vuit captures
+      a `manual/`, escrit el 30/11/2026. Pere el vol com a manual d'ús, detallat
+      i concís: què fa cada pantalla i cada eina, i com es fa servir. Les
+      hipòtesis del model **no hi van** (§11.93); el descàrrec d'emergències,
+      sí, en una línia.
 - [x] **Manual d'instal·lació**: les claus d'AEMET i FIRMS, les dades
       preparades de combustible —21 MB que no són al repositori—, les ordres
       de les dues meitats, i què cal per a publicar-ho. **És el README de
