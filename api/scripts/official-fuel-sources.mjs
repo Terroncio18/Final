@@ -1,4 +1,4 @@
-/** Audited sources, not inferred land-cover conversions. See docs/combustibles/FUENTES-OFICIALES.md. */
+/** Audited sources, not inferred land-cover conversions: each one is a published fuel-model map. */
 const canariasRoot =
   "https://www.gobiernodecanarias.org/medioambiente/descargas/Biodiversidad/modelos_combustibles/";
 const canariasLegend =

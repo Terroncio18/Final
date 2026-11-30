@@ -23,7 +23,7 @@
  * 3.092, which group into the 308 concelhos by the first four digits of their
  * code. GISCO does not publish the concelho outlines and dissolving parishes
  * into them would take a polygon union, so the finer unit is what Portugal
- * gets. The reasoning is in the bitacola.
+ * gets.
  *
  * Run:  npm run data:municipalities
  */

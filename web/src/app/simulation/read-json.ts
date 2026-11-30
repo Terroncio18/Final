@@ -6,8 +6,8 @@
  *
  * **This validates nothing.** `T` is what the caller expects, not what arrived, so it carries the
  * same assertion the call sites already had — only now in one place instead of nine, which is
- * where a validator would go if one is ever added. Regla 7 of `docs/estil.md`: an assertion does
- * not prove a JSON meets its contract.
+ * where a validator would go if one is ever added. An assertion does not prove a JSON meets its
+ * contract.
  */
 export async function readJson<T>(url: string, signal?: AbortSignal): Promise<T> {
   const resolved = new URL(url, document.baseURI).href;

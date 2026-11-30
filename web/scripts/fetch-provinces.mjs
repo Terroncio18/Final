@@ -8,7 +8,7 @@
  * where it is the islands. For fires that is the better cut: Mallorca and
  * Menorca are separate fire domains and a single «Illes Balears» entry would
  * hide that. In Portugal it is the statistical sub-regions, which are not the
- * districts the ICNF works with; naming that is still open (§3.4).
+ * districts the ICNF works with.
  *
  * The parent region is not looked up anywhere: a NUTS 3 code is its NUTS 2 code
  * plus one character, so ES511 belongs to ES51 by construction.

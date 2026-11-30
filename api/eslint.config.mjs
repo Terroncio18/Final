@@ -35,11 +35,11 @@ export default tseslint.config(
           ],
         },
       ],
-      // Style sheet, rule 2: nothing inside a class without saying who can see it.
+      // Nothing inside a class without saying who can see it.
       '@typescript-eslint/explicit-member-accessibility': ['error', { accessibility: 'explicit' }],
-      // Style sheet, rule 4: no spaghetti. The number is the alarm, not the goal.
+      // No spaghetti. The number is the alarm, not the goal.
       complexity: ['error', 15],
-      // A promise nobody waits for is a failure nobody sees (§11.57).
+      // A promise nobody waits for is a failure nobody sees.
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-explicit-any': 'error',
       'no-restricted-syntax': [

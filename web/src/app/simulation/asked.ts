@@ -3,13 +3,13 @@
  * a centre, or just `true` when there is only one thing to read — and answers whether a new
  * request is the same one.
  *
- * Regla 8 of `docs/estil.md` calls this deduplication and keeps it apart from the other two: it
- * does not cancel anything and it is not a token. Seven services wrote it by hand, each with its
- * own field name and its own comment.
+ * This is deduplication, kept apart from the other two ways of dropping work: it does not cancel
+ * anything and it is not a token. Seven services wrote it by hand, each with its own field name
+ * and its own comment.
  *
  * `forget()` is the half that is easy to leave out: without it a failed read stays «already
- * asked» for ever and the screen has no way back, which is what §11.75 had to fix one service at
- * a time.
+ * asked» for ever and the screen has no way back, which once had to be fixed one service at a
+ * time.
  */
 export class Asked<K = true> {
   private asked: K | null = null;

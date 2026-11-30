@@ -2,7 +2,7 @@
  * Prepare the place names the simulation screen writes over the terrain.
  *
  * Source: OpenStreetMap through the Overpass API, under the ODbL. The
- * administrative files (§2.25) carry polygons and no settlements: the centre
+ * administrative files carry polygons and no settlements: the centre
  * of Sóller's territory is a mountainside, not the town, so a label placed at
  * a municipality's centroid names the right place in the wrong spot.
  *

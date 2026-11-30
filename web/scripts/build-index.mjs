@@ -17,7 +17,7 @@
  * purpose: 173 names belong to more than one unit —`Pinheiro` to six— so a
  * result without it is a row nobody can choose between. It also means the
  * field can answer on the first step without pulling the 380 kB of provinces
- * that step deliberately does not load (§2.23).
+ * that step deliberately does not load.
  *
  * Run:  npm run data:index
  */

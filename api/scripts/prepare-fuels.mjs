@@ -1,4 +1,4 @@
-/** Offline Anderson 13 importer. See docs/combustibles/IMPLEMENTACION.md. */
+/** Offline Anderson 13 importer: a local file (`--input=`) or a MITECO region (`--region=`). */
 import {
   readFileSync,
   writeFileSync,

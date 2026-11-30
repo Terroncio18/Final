@@ -3,7 +3,7 @@
  * the holder of the current one may publish. A reply that was overtaken while it travelled has
  * nothing left to say.
  *
- * Regla 8 of `docs/estil.md` asks for this to have a name instead of living as a repeated
+ * The project's style asks for this to have a name instead of living as a repeated
  * `if (mine !== this.token) return` in every service. It does **not** cancel anything: when the
  * work is a `fetch`, an `AbortController` cancels the request itself and saves the quota, and this
  * is for the work that cannot be cancelled — a computation, a deferred import, a reply already in
