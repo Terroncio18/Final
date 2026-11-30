@@ -30,9 +30,10 @@ Escolta a `127.0.0.1:3000`. És IPv4 a posta: a Windows, `localhost` pot ser
 
 ## El `.env`
 
-`npm start` i `npm run dev` llancen `node --env-file=.env`, i **Node s'atura
-si el fitxer no existeix**. Copia `.env.example` a `.env`, encara que el
-deixis buit.
+`npm start` i `npm run dev` llegeixen les variables d'un `.env` en aquesta
+carpeta si n'hi ha, i si no, de l'entorn: és el que fa Render, on les claus
+van al panell. Per treballar a la teva màquina, copia `.env.example` a `.env`
+i posa-hi les claus.
 
 | Variable        | Per a què                                       | Si falta                                                    |
 | --------------- | ----------------------------------------------- | ----------------------------------------------------------- |

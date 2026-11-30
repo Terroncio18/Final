@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
@@ -10,8 +13,8 @@
     "fuels:prepare": "npm run build && node scripts/prepare-fuels.mjs",
     "fuels:official": "npm run build && node scripts/prepare-official-fuels.mjs",
     "fuels:verify": "vitest run --config vitest.live.config.ts",
-    "start": "node --env-file=.env dist/server.js",
-    "dev": "tsc --watch --preserveWatchOutput & node --env-file=.env --watch dist/server.js",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "dev": "tsc --watch --preserveWatchOutput & node --env-file-if-exists=.env --watch dist/server.js",
     "lint": "eslint .",
     "format": "prettier --write src tests integration *.ts *.mjs *.json .prettierrc",
     "format:check": "prettier --check src tests integration *.ts *.mjs *.json .prettierrc"
