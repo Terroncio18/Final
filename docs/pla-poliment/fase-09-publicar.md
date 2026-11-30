@@ -2,9 +2,17 @@
 
 **Qui**: un de sol. **Depèn de**: 8, i **d'una decisió que cal prendre abans**.
 
-- [ ] Decidir on va cada meitat. És de Pere.
-- [ ] Publicar.
-- [ ] Les claus fora del que es publica, i el CORS i l'origen de `/api` refets.
+- [x] Decidir on va cada meitat. Pere, el 30/11/2026 (§11.94): **el web a
+      Vercel i l'API a Render**, sense el combustible oficial preparat.
+- [x] El codi a punt, el 30/11/2026: `web/vercel.json` reenvia `/api` a Render
+      i serveix les rutes d'Angular; `npm start` de l'API arrenca sense `.env`;
+      i la §9 del README diu, camp per camp, com es publica cada meitat.
+- [x] Les claus fora del que es publica: van al panell de Render. El CORS no
+      cal, perquè el navegador només parla amb Vercel.
+- [ ] Publicar. Els comptes de Vercel i Render i les claus al panell són de
+      Pere.
+- [ ] Comprovar-ho publicat: `/api/health`, una simulació sencera, i que
+      Vercel esperi prou quan Render es desperta (§11.94).
 
 A Vercel hi va bé el `web/`, que és estàtic. **L'API no hi encaixa tal com
 és**: és un Fastify que viu, i a Vercel seria una funció que neix i mor a cada

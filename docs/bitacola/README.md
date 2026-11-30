@@ -165,6 +165,7 @@ i els mitjans aeris, i la qualitat del codi. Context: `0-portada.md` i
 - **11.91** El manual d'instal·lació és el README
 - **11.92** Què s'entrega
 - **11.93** El manual d'usuari és un manual d'ús
+- **11.94** El web a Vercel i l'API a Render
 
 El **12 es va tancar el 24/11/2026** (§11.86): de les setze que semblaven
 obertes, tretze es van resoldre i tres no ho eren del tot. A
