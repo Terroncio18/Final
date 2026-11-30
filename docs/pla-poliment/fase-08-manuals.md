@@ -9,9 +9,12 @@ al repositori i la 12.18 està tancada.
       assecat de les descàrregues, brases experimentals—; i que **el
       simulador no serveix per a prendre decisions d'emergència**. És el que
       la pantalla no diu (§11.34).
-- [ ] **Manual d'instal·lació**: les claus d'AEMET i FIRMS, les dades
+- [x] **Manual d'instal·lació**: les claus d'AEMET i FIRMS, les dades
       preparades de combustible —21 MB que no són al repositori—, les ordres
-      de les dues meitats, i què cal per a publicar-ho.
+      de les dues meitats, i què cal per a publicar-ho. **És el README de
+      l'arrel**, decidit per Pere el 30/11/2026 (§11.91): ja ho deia tot menys
+      on es publica cada meitat, i dues còpies es desfarien a la primera. La
+      part de publicar s'hi afegeix a la fase 9, quan hi hagi la decisió.
 - [x] **README a l'arrel**, escrit el 24/11/2026: la guia d'instal·lació
       sencera. Les versions de Node que l'Angular 22 exigeix de debò
       —`^22.22.3 || ^24.15.0 || >=26.0.0`, tretes del seu propi

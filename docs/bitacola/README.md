@@ -162,6 +162,7 @@ i els mitjans aeris, i la qualitat del codi. Context: `0-portada.md` i
 - **11.88** Els judicis de la fase 7 es resolen, i set canvien la pantalla
 - **11.89** IgnisLab és per a portàtil i ordinador
 - **11.90** El seient 4, i tres coses que callaven
+- **11.91** El manual d'instal·lació és el README
 
 El **12 es va tancar el 24/11/2026** (§11.86): de les setze que semblaven
 obertes, tretze es van resoldre i tres no ho eren del tot. A
