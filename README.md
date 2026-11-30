@@ -250,5 +250,5 @@ no anar.
 - **[`api/README.md`](api/README.md)**: el servidor. Les rutes, d'on surt
   cada dada, el `.env` i les dades de combustible preparades.
 
-El manual d'usuari —què fa cada eina i quines hipòtesis té el model— és
-pendent.
+Com es fa servir l'aplicació, pantalla a pantalla, és al
+**[manual d'usuari](MANUAL.md)**.
