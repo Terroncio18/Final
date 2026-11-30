@@ -1,15 +1,16 @@
 /**
  * Move a coverage report's paths to the root of the repository.
  *
- * Sonar reads the reports from here, where a path that says `src/firms.ts`
- * resolves to nothing: vitest writes them from `web/` or from `api/`, and on
- * Windows with backslashes. This rewrites the `SF:` lines —the only ones that
- * name a file— so that each one starts at the root and uses slashes.
+ * vitest writes the reports from `api/` or `web/`, and on Windows with
+ * backslashes, so a path says `src/firms.ts`. A tool that reads them from
+ * the root, like Sonar, finds nothing there. This rewrites the `SF:` lines
+ * —the only ones that name a file— so that each one starts at the root and
+ * uses slashes.
  *
- *   node ../scripts/lcov-paths.mjs api coverage/lcov.info
+ *   node scripts/lcov-paths.mjs api coverage/lcov.info
  *
- * It is the last step of each half's `test:coverage`, and running it twice
- * does not prefix anything twice.
+ * It is the last step of `npm run test:coverage`, and running it twice does
+ * not prefix anything twice.
  */
 import { readFile, writeFile } from 'node:fs/promises';
 

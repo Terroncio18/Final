@@ -6,7 +6,7 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
-    "test:coverage": "vitest run --coverage && node ../scripts/lcov-paths.mjs api coverage/lcov.info",
+    "test:coverage": "vitest run --coverage && node scripts/lcov-paths.mjs api coverage/lcov.info",
     "fuels:prepare": "npm run build && node scripts/prepare-fuels.mjs",
     "fuels:official": "npm run build && node scripts/prepare-official-fuels.mjs",
     "fuels:verify": "vitest run --config vitest.live.config.ts",
