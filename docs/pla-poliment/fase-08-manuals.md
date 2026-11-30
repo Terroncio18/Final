@@ -30,6 +30,10 @@ al repositori i la 12.18 està tancada.
       `// @vitest-environment jsdom`. La instal·lació no es repeteix: enllaça
       el de l'arrel.
 
-- [ ] **Un README per a l'`api/`.** No en té. Hauria de dir el mateix de la
-      seva meitat: les rutes, d'on surt cada dada, què necessita el `.env` i
-      per què `npm start` no arrenca sense ell.
+- [x] **`api/README.md`**, escrit el 30/11/2026 sobre l'esquema que Pere va
+      aprovar. Com el de `web/`, només explica la seva meitat i enllaça
+      l'arrel per a instal·lar: les ordres, el `.env` i per què `npm start`
+      no arrenca sense ell —Node s'atura si el fitxer no hi és, comprovat—,
+      què passa quan falta cada variable, les quatre rutes amb d'on surt cada
+      dada i quant es desa, què hi ha a `data/fuels/`, el mapa de `src/` i
+      les dues bateries de proves.
