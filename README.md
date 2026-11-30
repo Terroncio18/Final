@@ -204,20 +204,48 @@ cd web; npm run lint
 cd api; npm run lint
 ```
 
-## 9. Compilar per a publicar
+## 9. Publicar
 
-```powershell
-cd web; npm run build
-```
+El web és estàtic i va a **Vercel**. L'API és un servidor que ha de viure,
+amb els seus caus en memòria, i va a **Render**. El navegador només parla amb
+Vercel, que reenvia `/api` a Render: no cal configurar CORS.
 
-```powershell
-cd api; npm run build
-```
+Cal un compte a cada servei i el repositori a GitHub. **Primer l'API**, perquè
+el web necessita la seva adreça.
 
-El web deixa fitxers estàtics a `web/dist/` que es poden servir des de
-qualsevol lloc. **L'API no és estàtica**: és un servidor que ha de viure, amb
-els seus caus en memòria, de manera que necessita una màquina o un servei que
-l'executi. On va cada meitat encara no està decidit.
+### L'API a Render
+
+Un _Web Service_ nou, connectat al repositori:
+
+| Camp           | Valor                          |
+| -------------- | ------------------------------ |
+| Root Directory | `api`                          |
+| Build Command  | `npm install && npm run build` |
+| Start Command  | `npm start`                    |
+
+I a _Environment_, les variables (les claus van aquí, mai al repositori):
+
+| Variable        | Valor                 |
+| --------------- | --------------------- |
+| `HOST`          | `0.0.0.0`             |
+| `FIRMS_MAP_KEY` | la teva clau de FIRMS |
+| `AEMET_API_KEY` | la teva clau d'AEMET  |
+
+`PORT` el posa Render. Sense les dades preparades, el combustible surt
+estimat (§6). Quan acabi, comprova `https://<el-teu-servei>.onrender.com/api/health`.
+
+En el pla gratuït, Render **adorm** el servei quan fa una estona que no rep
+peticions: la primera petició després triga un minut a respondre.
+
+### El web a Vercel
+
+1. Obre `web/vercel.json` i posa l'adreça de Render a la primera regla,
+   si no és `https://ignislab-api.onrender.com`.
+2. Un projecte nou a Vercel, connectat al repositori, amb **Root Directory**
+   `web` i **Node.js 22.x**. La compilació i la carpeta de sortida ja les diu
+   `vercel.json`.
+
+Cada canvi que es pugi a GitHub torna a publicar les dues meitats.
 
 ## 10. Si alguna cosa falla
 
