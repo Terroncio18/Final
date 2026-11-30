@@ -420,7 +420,7 @@ function prepareRun(input: SpreadInput, crewStops: ReadonlyMap<string, number>):
   const fuelTreatments = physical ? treatedFuels(input, crewStops) : undefined;
   const masks = treatmentMasks(treatments, fuelTreatments);
   const winds = input.windChanges ?? [];
-  if (winds.length > 100 || winds.some(invalidWind))
+  if (winds.length > 100 || winds.some((wind, i) => invalidWind(wind, i, winds)))
     throw new Error('Seqüència de vent incorrecta.');
   return {
     treatments,
