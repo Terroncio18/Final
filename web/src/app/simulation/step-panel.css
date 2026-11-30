@@ -237,6 +237,13 @@ dd {
   filter: brightness(1.08);
 }
 
+/* Without the elevation the simulator cannot build its relief, so the way there closes. */
+.simulate[aria-disabled='true'] {
+  opacity: 0.45;
+  filter: none;
+  cursor: not-allowed;
+}
+
 .note {
   margin: 8px 0 0;
   font-size: 11.5px;

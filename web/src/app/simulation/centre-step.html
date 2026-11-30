@@ -67,9 +67,13 @@
       </p>
 
       @if (simulation(); as link) {
-        <a class="simulate" [routerLink]="link" target="_blank" rel="noopener">
-          Obrir la simulació
-        </a>
+        @if (failedTerrain()) {
+          <span class="simulate" aria-disabled="true">Obrir la simulació</span>
+        } @else {
+          <a class="simulate" [routerLink]="link" target="_blank" rel="noopener">
+            Obrir la simulació
+          </a>
+        }
         <p class="note">
           S'obre en una pestanya nova, amb el relleu del domini. El punt o els punts d'ignició es
           col·loquen allà.

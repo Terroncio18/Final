@@ -731,4 +731,25 @@ describe('form, navigation and overview components', () => {
     await fixture.whenStable();
     expect(putImageData).toHaveBeenCalledTimes(1);
   });
+
+  it('closes the way to the simulator while the elevation cannot be read', async () => {
+    const fixture = TestBed.createComponent(CentreStep);
+    for (const [key, value] of Object.entries({
+      region: 'ES53',
+      province: 'ES531',
+      municipality: 'one',
+      point: '@2,3',
+    }))
+      fixture.componentRef.setInput(key, value);
+    await fixture.whenStable();
+    const open = () => fixture.nativeElement.querySelector('.simulate') as HTMLElement;
+    expect(open().tagName).toBe('A');
+    terrain.failed.set(true);
+    await fixture.whenStable();
+    expect(open().tagName).toBe('SPAN');
+    expect(open().getAttribute('aria-disabled')).toBe('true');
+    terrain.failed.set(false);
+    await fixture.whenStable();
+    expect(open().tagName).toBe('A');
+  });
 });
